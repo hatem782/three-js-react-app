@@ -1,50 +1,24 @@
-# React + TypeScript + Vite
+# 3D assets
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A website that shows every 3D model of this project, folder by folder.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
-
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```bash
+npm install
+npm run dev
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+- Each folder of `public/models/` is a card (and `public/archive/`, the older models). Open one to see all its models in 3D.
+- **Show all** shows every model on one page, grouped by folder.
+- Point at a model to turn it, or drag it.
+- **Copy path** copies `/models/Animals_T/cow.glb`, or the full path on this computer: choose it at the top. The full path is only offered by `npm run dev`, never by a build.
+- Models that you add to `public/` or remove from it appear by themselves.
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+| File | Job |
+|---|---|
+| `vite.config.ts` | Lists the models |
+| `src/browser/tree.ts` | Folders, names, search |
+| `src/browser/studio.ts` | Light, camera, loading and drawing |
+| `src/browser/ModelView.tsx` | One 3D model in a card |
+| `src/App.tsx` | The page |
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
-```
+The earlier city scene is still in `src/Scenes/ApocalypseCity/`; `ApocalypseCityApp.tsx` shows it.
